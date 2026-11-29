@@ -7,7 +7,7 @@ alert — no cloud, no external APIs, no accounts.
 
 ## V1 starting point and scope
 
-The initial starting repository for V1 is [`testingElectroBAI/smart-door`](https://testingElectroBAI/smart-door).
+The initial starting repository for V1 is [`testingElectroBAI/smart-door`](https://github.com/testingElectroBAI/smart-door).
 V1 keeps the local NPU detection approach and adds improvements in the user
 interface, recording workflow, and supporting dashboard behavior.
 
