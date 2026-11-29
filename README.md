@@ -5,6 +5,33 @@ Autonomous, fully local door monitor on a Radxa Cubie A7Z (Allwinner A733,
 `dog`, or `cat` is seen with high confidence, the dashboard flashes a live
 alert — no cloud, no external APIs, no accounts.
 
+## V1 starting point and scope
+
+The initial starting repository for V1 is [`testingElectroBAI/smart-door`](https://testingElectroBAI/smart-door).
+V1 keeps the local NPU detection approach and adds improvements in the user
+interface, recording workflow, and supporting dashboard behavior.
+
+### Problems V1 solves
+
+- Makes door alerts easier to understand with a clearer live dashboard and
+  event history.
+- Preserves useful footage around detections instead of providing live video
+  only.
+- Makes recordings manageable with status, playback, download, locking,
+  renaming, and deletion controls.
+- Keeps detection and recording on the device for a self-contained system.
+
+### V1 features
+
+- Live MJPEG video with debounced person, dog, and cat alerts over SSE.
+- Detection-triggered recording with pre-roll, post-roll, segmentation, and
+  storage limits.
+- Recording list, thumbnails, frame index, playback/download, locking,
+  renaming, and deletion.
+- Night-vision mode, board-temperature status, optional USB recording
+  fallback, and optional pan-servo control.
+- Optional HTTP Basic Auth for the dashboard.
+
 ## How it works
 
 ```

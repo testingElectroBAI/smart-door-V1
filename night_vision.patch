@@ -1,0 +1,30 @@
+diff --git a/server/stream_server.py b/server/stream_server.py
+index 902ff88..66d5116 100644
+--- a/server/stream_server.py
++++ b/server/stream_server.py
+@@ -289,6 +289,8 @@ header{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:
+ header h1{font-size:16px;margin:0;flex:1;letter-spacing:.3px}
+ .pill{padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:12px}
+ .pill.ok{color:var(--green);border-color:#1d5c3a}.pill.bad{color:var(--red);border-color:#6b1d27}
++button.pill{background:none;font-family:inherit;cursor:pointer}
++.video.nv img{filter:invert(1)}   /* virtual night vision: display-side negative, detector input untouched */
+ main{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:16px;padding:16px 20px;height:calc(100vh - 54px)}
+ @media(max-width:900px){main{grid-template-columns:1fr;height:auto}}
+ .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+@@ -318,6 +320,7 @@ main{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:16px
+ <body>
+ <header>
+   <h1>🚪 Smart Door · Live Monitor</h1>
++  <button id="nv" class="pill" aria-pressed="false">🌙 night vision</button>
+   <span id="feed" class="pill">feed: —</span>
+   <span id="conn" class="pill">alerts: connecting…</span>
+ </header>
+@@ -406,6 +409,8 @@ es.addEventListener("hello",e=>{                       // full resync on every (
+ es.addEventListener("alert",e=>apply(JSON.parse(e.data),true));
+ es.addEventListener("feed",e=>setFeed(JSON.parse(e.data).ok));
+ 
++$("nv").onclick=()=>{const on=$("video").classList.toggle("nv");$("nv").classList.toggle("ok",on);$("nv").setAttribute("aria-pressed",on);};
++
+ $("cam").onerror=()=>setTimeout(()=>{$("cam").src="/stream.mjpeg?"+Date.now();},2000);
+ })();
+ </script></body></html>
