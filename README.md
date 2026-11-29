@@ -2,7 +2,7 @@
 
 The initial starting repository is:
 
-(testingElectroBAI/smart-door)[https://github.com/testingElectroBAI/smart-door]
+[testingElectroBAI/smart-door](https://github.com/testingElectroBAI/smart-door)
 
 ## Improvements in V1
 
