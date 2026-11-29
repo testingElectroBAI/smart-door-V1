@@ -6,24 +6,30 @@ The initial starting repository is:
 
 ## Improvements in V1
 
-- Improved user interface.
+- Polished user interface.
 - Improved recording workflow.
 - Improved dashboard behavior and supporting functionality.
 
 ## Problems V1 solves
 
-- Makes door alerts easier to understand.
-- Preserves useful footage around detections.
+- Recording time cap increased from 10 minutes.
+- Adding the optional ability to connect external USB storage and use a USB drive for extra storage for recordings.
 - Makes recordings easier to manage.
-- Keeps detection and recording on the device.
 
 ## Features
 
-- Live video and detection alerts.
-- Detection-triggered recording.
+- Toggle in the UI for selecting storage path.
+- Extend Recording time limit.
 - Recording playback, download, locking, renaming, and deletion.
-- Night vision.
+- "Night vision"
 - Board-temperature status.
-- Optional USB recording fallback.
-- Optional pan-servo control.
-- Optional HTTP Basic Auth.
+
+## USB Drive Setup
+
+### 1. Mount the USB drive
+
+Mount the drive on the board:
+
+```bash
+sudo mkdir -p /mnt/ssd
+sudo mount /dev/sda1 /mnt/ssd
